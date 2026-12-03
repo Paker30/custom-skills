@@ -1,11 +1,11 @@
 ---
 name: typescript-tips
-description: Use when writing or reviewing TypeScript.
+description: Use when writing or reviewing TypeScript - prefer ES2025/ES2026 APIs (Iterator helpers, Set methods, Temporal, using, Promise.try, Error.isError, Math.sumPrecise, Map.getOrInsert) over older patterns.
 ---
 
 # TS Tips
 
-When writing TypeScript code, check code you produce against this list before finalizing. In case there were two (or more) option that would fit with the list, ask the user which is the one he likes the most.
+List of conventions and patterns to follow when writing or reviewing TypeScript code.
 
 ## Descriptive Naming
 
@@ -34,14 +34,9 @@ import * as utils from './utils';
 console.log(utils.formatName('Henry III'));
 
 //DO
-
 import { formatName } from 'utils';
 console.log(formatName('Henry III'));
 ```
-
-## ECMAScript Features
-
-Work with latest ECMAScript features which are supported by TypeScript's version you're working with.
 
 ## Destructuring
 
@@ -113,7 +108,6 @@ const doctor = await fetchDoctor();
 return [protocols, doctor];
 
 //DO
-
 return Promise.all([
     fetchProtocols(),
     fetchDoctor()
@@ -126,14 +120,12 @@ return Promise.all([
 
 ```ts
 //DO NOT
-
 const numbers = [10, 20, 30, 40, 50];
 for(let i = 0; i < numbers.length; i++){
     console.log(numbers[i]);
 }
 
 //DO
-
 numbers.map((number) => console.log(number));
 ```
 
@@ -148,7 +140,6 @@ function isSameProtocol(protocolA, protocolB) {
 }
 
 //DO
-
 const isSameProtocol = (protocolA, protocolB) => protocolA.id === protocolB.id;
 ```
 
@@ -156,3 +147,43 @@ const isSameProtocol = (protocolA, protocolB) => protocolA.id === protocolB.id;
 
 - Compose functions to create more complex operations from simpler ones, promoting code reusability and maintainability.
 - Curry functions when it makes sense to do so, especially for higher order functions or when creating utility functions.
+
+## Types
+
+### DRY types
+
+- Avoid creating same types over and over under different names
+
+```ts
+// DO NOT
+interface address {
+    street: string;
+    zipCode: number;
+    city: string;
+    country: string;
+}
+
+interface customer {
+    name: string;
+    surname: string;
+    birthday: Date;
+    street: string;
+    zipCode: number;
+    city: string;
+    country: string;
+}
+
+// DO
+interface address {
+    street: string;
+    zipCode: number;
+    city: string;
+    country: string;
+}
+
+interface customer extends address {
+    name: string;
+    surname: string;
+    birthday: Date;
+}
+```

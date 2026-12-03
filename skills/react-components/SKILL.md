@@ -1,13 +1,13 @@
 ---
-name: react-preferences
-description: Use when writing or reviewing React code. This skills adds some features I like to check when creating React code.
+name: react-components
+description: Use when writing or reviewing React components - prefer functional over class pattern.
 ---
 
-# React preferences
+# React components
 
-Use this preferences when writing or reviewing React code. It's a list of preferences I like to follow when I code React.
+Use this rules when writing or reviewing React code.
 
-## 1. Function component
+## 1. Use React function component over React class component
 
 Components must be React functional component instead of React class component.
 
@@ -23,7 +23,7 @@ export class Message extends React.Component {
 export const Message = ({ message }) => (<span>{message}</span>);
 ```
 
-**When to apply**: Any time a new component is needed.
+**When to apply**: Any time a new component is needed or a class component can be easily refactor to function component.
 
 ## 2. Children property
 
@@ -52,5 +52,4 @@ export const Card = ({ title, message, children}) => (
     {children}
   </article>
 );
-
 ```
