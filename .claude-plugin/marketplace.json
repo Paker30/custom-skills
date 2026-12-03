@@ -5,6 +5,7 @@
     "email": "morenocfrancisco86@gmail.com"
   },
   "description": "Miscellany of skills and plugins I like to work with when working with Claude Code",
+  "allowCrossMarketplaceDependenciesOn": ["neciudan.dev"],
   "plugins": [
     {
       "name": "agent-skills",
@@ -13,6 +14,9 @@
         "source": "github",
         "repo": "Paker30/agent-skills"
       },
+      "dependencies": [
+        { "name": "react-tips", "marketplace": "neciudan.dev" }
+      ],
       "version": "1.0.0"
     }
   ]
