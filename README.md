@@ -1,4 +1,4 @@
-# agents-skills
+# custom-skills
 
 A place in which I want to keep track of those skills and agents I want to use on my daily work (TypeScript/JavaScript and React)
 
