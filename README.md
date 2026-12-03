@@ -32,6 +32,20 @@ Those are the repos I've checked and took inspiration from
 - [markerikson/open-code-example](https://github.com/markerikson/opencode-config-example/tree/main)
 - [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/main)
 
+## Install
+
+Add the marketplace
+
+```
+/plugin marketplace add Paker30/custom-skills
+```
+
+Install the plugin:
+
+```
+/plugin install custom-skills@paker
+```
+
 ## License
 
 MIT - use these skills in your projects, teams, and tools.
