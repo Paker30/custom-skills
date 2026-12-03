@@ -1,0 +1,12 @@
+{
+    "name": "paker-plugin",
+    "description": "Miscellany of skills and plugins I like to work with when working with Claude Code",
+    "version": "1.0.0",
+    "author": {
+        "name": "Francisco Moreno"
+    },
+    "homepage": "https://github.com/Paker30/agents-skills",
+    "repository": "https://github.com/Paker30/agents-skills",
+    "license": "MIT",
+    "skills": "./skills"
+}

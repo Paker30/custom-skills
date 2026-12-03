@@ -1,0 +1,19 @@
+{
+  "name": "paker",
+  "owner": {
+    "name": "Francisco Moreno",
+    "email": "morenocfrancisco86@gmail.com"
+  },
+  "description": "Miscellany of skills and plugins I like to work with when working with Claude Code",
+  "plugins": [
+    {
+      "name": "agent-skills",
+      "description": "Miscellany of skills and plugins I like to work with when working with Claude Code",
+      "source": {
+        "source": "github",
+        "repo": "Paker30/agent-skills"
+      },
+      "version": "1.0.0"
+    }
+  ]
+}
